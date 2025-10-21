@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PR8MA.MainPage">
+    <StackLayout>
+        <TableView Opacity="5">
+            <TableRoot>
+
+                <TableSection Title="Фотография студента">
+                    <ImageCell x:Name="icImage"/>
+                </TableSection>
+                
+                <TableSection Title="Персональные данные">
+                    <EntryCell x:Name="fio" Label="Фамилия"
+                           Placeholder="Введите фамилию"/>
+                    <EntryCell x:Name="name" Label="Имя"
+                           Placeholder="Введите имя"/>
+                    <EntryCell x:Name="lastName" Label="Отчество"
+                           Placeholder="Введите отчество"/>
+
+                    <ViewCell>
+                        <DatePicker x:Name="dateBirth" Margin="15,0,15,0"
+                                DateSelected="dateBirth_DateSelected"/>
+                    </ViewCell>
+
+                    <TextCell x:Name="age" Text="Возраст - "/>
+                    <ViewCell>
+                        <StackLayout Orientation="Horizontal" Margin="15,0,15,0">
+                            <Label Text="Пол" VerticalOptions="Center" Margin="5,0,10,0"/>
+                            <Picker Title="Выберите пол">
+                                <Picker.Items>
+                                    <x:String>Мужской</x:String>
+                                    <x:String>Женский</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </StackLayout>
+                    </ViewCell>
+                    <SwitchCell Text="Является ли старостой"/>
+                    <SwitchCell Text="Живет ли в общежитии"/>
+                </TableSection>
+
+                <TableSection x:Name="phone" Title="Телефоны">
+                    <EntryCell Placeholder="Оценки" Keyboard="Numeric"/>
+                </TableSection>
+
+                <TableSection>
+                    <ViewCell>
+                        <Button Text="Добавить оценки" Clicked="addPhone_Clicked" HorizontalOptions="EndAndExpand"/>
+                    </ViewCell>
+                </TableSection>
+                
+            </TableRoot>
+        </TableView> 
+    </StackLayout>
+</ContentPage>
