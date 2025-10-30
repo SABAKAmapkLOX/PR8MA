@@ -29,5 +29,56 @@
                 ag--;
             age.Text = "Возраст - " + ag.ToString();
         }
+
+        private async void btAddPhoto_Clicked(object sender, EventArgs e)
+        {
+            var option = new PickOptions
+            {
+                PickerTitle = "Выбор фота",
+                FileTypes = FilePickerFileType.Images
+            };
+            var result = await FilePicker.PickAsync(option);
+            icImage.ImageSource = ImageSource.FromFile(result.FullPath);
+        }
+
+        StreamWriter _writer;
+
+        private void btAddTxtItem_Clicked(object sender, EventArgs e)
+        {
+            _writer = new StreamWriter("InfoStudent.txt");
+            _writer.WriteLine(fio.Text);
+            _writer.WriteLine(name.Text);
+            _writer.WriteLine(lastName.Text);
+            _writer.WriteLine(dateBirth.Date);
+
+            _writer.WriteLine(switchCellStarui.On);
+            _writer.WriteLine(switchCellObjaga.On);
+
+            _writer.WriteLine(pickerSex.SelectedItem);
+            _writer.WriteLine(enOne.Text);
+            _writer.Close();
+        }
+
+        private void ContentPage_Loaded(object sender, EventArgs e)
+        {
+            if (File.Exists("InfoStudent.txt") == true)
+            {
+                StreamReader outFile = new StreamReader("InfoStudent.txt");
+                fio.Text = outFile.ReadLine();
+                name.Text = outFile.ReadLine();
+                lastName.Text = outFile.ReadLine();
+                dateBirth.Date = Convert.ToDateTime(outFile.ReadLine());
+
+                bool boolOutIndex = false;
+
+                if (outFile.ReadLine() == "true") switchCellStarui.On = true;
+                if (outFile.ReadLine() == "true") switchCellObjaga.On = true;
+                boolOutIndex = outFile.ReadLine() == "Мужской";
+                if (boolOutIndex == true) pickerSex.SelectedItem = "Мужской";
+                else pickerSex.SelectedItem = "Женский";
+
+                enOne.Text = outFile.ReadLine();
+            }
+        }
     }
 }
